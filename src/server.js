@@ -5,7 +5,7 @@ const authRouter = require("./routes/authRoutes")
 const errorHandler = require("./middleware/errorMiddleware")
 const cookieParser = require("cookie-parser")
 const expenseRouter = require("./routes/expenseRoutes")
-const reportRouter = require("./routes/reportRoutes")  
+const reportRouter = require("./routes/reportRoutes")
 const config = require("./config/env")
 const helmet = require("helmet")
 const cors = require("cors")
@@ -15,6 +15,10 @@ const swaggerUi = require("swagger-ui-express");
 const swaggerSpec = require("./config/swagger");
 const incomeRouter = require("./routes/incomeRoutes")
 const ipoRouter = require("./routes/ipoRoutes");
+const investorProfileRouter = require("./routes/investorProfileRoutes");
+const ipoApplicationRouter = require("./routes/ipoApplicationRoutes");
+const ipoAllotmentRouter = require("./routes/ipoAllotmentRoutes");
+const aiRouter = require("./routes/aiRoutes");
 
 
 
@@ -72,6 +76,14 @@ app.use('/api/income', incomeRouter)
 
 app.use("/api/ipos", ipoRouter)
 
+app.use("/api/investor-profiles", investorProfileRouter)
+
+app.use("/api/ipo-applications", ipoApplicationRouter)
+
+app.use("/api/ipo-allotment", ipoAllotmentRouter)
+
+app.use("/api/ai", aiRouter)
+
 
 
 
@@ -82,16 +94,16 @@ app.use(errorHandler)
 
 
 async function start() {
-     try {
-    await connectDB()
-    app.listen(config.port, () => {
-    console.log(`Server is running on ${config.port}`)
-    })
+    try {
+        await connectDB()
+        app.listen(config.port, () => {
+            console.log(`Server is running on ${config.port}`)
+        })
     } catch (error) {
         console.error(error)
         process.exit(1)
     }
-    
+
 }
 
 
